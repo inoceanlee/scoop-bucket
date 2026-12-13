@@ -1,0 +1,38 @@
+{
+    "version": "1.7.3",
+    "description": "开源简洁高颜值的酷狗第三方客户端",
+    "homepage": "https://music.moekoe.cn/",
+    "license": {
+        "identifier": "GPL-2.0-only",
+        "url": "https://github.com/MoeKoeMusic/MoeKoeMusic"
+    },
+    "url": "https://github.com/MoeKoeMusic/MoeKoeMusic/releases/download/v1.7.3/MoeKoe_Music_Setup_v1.7.3.exe#/dl.7z",
+    "hash": "83485a661bbc3a1ec11bcbc448404c0b38dcd66b84966487a0a0c0f31ec57465",
+    "architecture": {
+        "64bit": {
+            "pre_install": [
+                "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\"",
+                "Remove-Item \"$dir\\`$*\" -Force -Recurse"
+            ]
+        },
+        "32bit": {
+            "pre_install": [
+                "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-32.7z\" \"$dir\"",
+                "Remove-Item \"$dir\\`$*\" -Force -Recurse"
+            ]
+        }
+    },
+    "shortcuts": [
+        [
+            "MoeKoe Music.exe",
+            "MoeKoe Music"
+        ]
+    ],
+    "notes": "用户数据保存在 %APPDATA%\\moekoemusic，更新保留，卸载默认保留。",
+    "checkver": {
+        "github": "https://github.com/MoeKoeMusic/MoeKoeMusic"
+    },
+    "autoupdate": {
+        "url": "https://github.com/MoeKoeMusic/MoeKoeMusic/releases/download/v$version/MoeKoe_Music_Setup_v$version.exe#/dl.7z"
+    }
+}
