@@ -18,7 +18,7 @@
 ## 当前状态
 
 - 远端 `inoceanlee/scoop-bucket`，分支 `main`，本地加仓名为 `my-bucket`。
-- 四个清单：arke 0.12.3、kazumi 2.5.0、moekoemusic 1.7.3、roomy 0.1.8。roomy 跟版检查通过。
+- 四个清单：arke 0.12.3、kazumi 2.5.0、moekoemusic 1.7.3、roomy 0.1.8。roomy 跟版检查通过，本机已从 `my-bucket` 安装成功。
 - 跟版任务每小时 20 分跑一次，见 `.github/workflows/excavator.yml`。
 
 ## 可复用踩坑
@@ -27,6 +27,7 @@
 - 地址带 `#` 片段时 `checkver` 推不出仓库，要显式写仓库地址。
 - 清单哈希先抄可信仓库再对官方接口，两处一致才用。
 - 便携版自带更新要关掉，用 Scoop 接管，否则两边打架。
+- 新清单 push 后本机 bucket 缓存不会自动更新，要先 `scoop update my-bucket` 才能安装。
 
 ## 文件入口
 
