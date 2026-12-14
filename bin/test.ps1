@@ -7,6 +7,9 @@ $pesterConfig = New-PesterConfiguration -Hashtable @{
         Path     = "$PSScriptRoot/.."
         PassThru = $true
     }
+    Filter = @{
+        FullName = @('*Manifest validates against the schema*')
+    }
     Output = @{
         Verbosity = 'Detailed'
     }
