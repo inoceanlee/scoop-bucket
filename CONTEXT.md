@@ -2,7 +2,7 @@
 
 ## 项目目标
 
-维护三个软件的 Scoop 清单。输入是上游发版。经过 GitHub Actions 定时跟版。判断是哈希是否命中。结果是本机按名安装升级。
+维护四个软件的 Scoop 清单。输入是上游发版。经过 GitHub Actions 定时跟版。判断是哈希是否命中。结果是本机按名安装升级。
 
 ## 关键决策
 
@@ -13,7 +13,7 @@
 ## 当前状态
 
 - 远端 `inoceanlee/scoop-bucket`，分支 `main`，本地加仓名为 `my-bucket`。
-- 三个清单：arke 0.12.3、kazumi 2.5.0、moekoemusic 1.7.3，跟版检查全过。
+- 四个清单：arke 0.12.3、kazumi 2.5.0、moekoemusic 1.7.3、roomy 0.1.8，跟版检查全过。
 - 跟版任务每小时 20 分跑一次，见 `.github/workflows/excavator.yml`。
 
 ## 可复用踩坑
@@ -34,6 +34,8 @@
 | `bucket/kazumi.json` | Kazumi 清单 |
 
 | `bucket/moekoemusic.json` | MoeKoe Music 清单 |
+
+| `bucket/roomy.json` | Roomy 清单 |
 
 | `.github/workflows/excavator.yml` | 每小时跟版任务 |
 

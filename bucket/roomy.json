@@ -1,0 +1,20 @@
+{
+    "version": "0.1.8",
+    "description": "Windows 磁盘空间分析与清理工具",
+    "homepage": "https://github.com/krezio/roomy",
+    "license": "MIT",
+    "url": "https://github.com/krezio/roomy/releases/download/v0.1.8/Roomy-portable.exe#/Roomy.exe",
+    "hash": "5f327651766ca222729bf3b698085e4112055dd63865299216c35933d864a0de",
+    "bin": "Roomy.exe",
+    "shortcuts": [
+        [
+            "Roomy.exe",
+            "Roomy"
+        ]
+    ],
+    "notes": "设置保存在 %LOCALAPPDATA%\\Roomy。软件自带更新检查，请在设置里关掉，用 scoop update 升级。",
+    "checkver": "github",
+    "autoupdate": {
+        "url": "https://github.com/krezio/roomy/releases/download/v$version/Roomy-portable.exe#/Roomy.exe"
+    }
+}
