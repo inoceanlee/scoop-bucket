@@ -1,0 +1,29 @@
+{
+    "version": "2.0.3",
+    "description": "开源免费的全能 AI 语音工具：本地离线识别与微调润色、晃鼠悬浮球、选区改写、智能助手、音视频字幕校对与实时双语字幕",
+    "homepage": "https://github.com/henjicc/say-it",
+    "license": "GPL-3.0-only",
+    "url": "https://github.com/henjicc/say-it/releases/download/v2.0.3/SayIt_2.0.3_x64-setup.exe#/dl.7z",
+    "hash": "cdab1aefab5e902e7810f8345d0418ade649860b663b066a6b9468a010b29497",
+    "pre_install": [
+        "if (Test-Path \"$dir\\target\") {",
+        "    Move-Item \"$dir\\target\\release\\*.dll\" \"$dir\" -Force",
+        "    Remove-Item \"$dir\\target\" -Recurse -Force",
+        "}",
+        "Remove-Item \"$dir\\`$*\" -Recurse -Force -ErrorAction SilentlyContinue",
+        "Remove-Item \"$dir\\uninstall.exe\" -Force -ErrorAction SilentlyContinue"
+    ],
+    "shortcuts": [
+        [
+            "SayIt.exe",
+            "说吧!"
+        ]
+    ],
+    "notes": "设置、模型与插件保存在 %LOCALAPPDATA%\\com.henjicc.sayit，更新卸载不受影响。软件内自动更新请关掉，用 scoop update 升级。",
+    "checkver": {
+        "github": "https://github.com/henjicc/say-it"
+    },
+    "autoupdate": {
+        "url": "https://github.com/henjicc/say-it/releases/download/v$version/SayIt_$version_x64-setup.exe#/dl.7z"
+    }
+}

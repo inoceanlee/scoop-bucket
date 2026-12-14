@@ -2,24 +2,27 @@
 
 ## 项目目标
 
-维护四个软件的 Scoop 清单。输入是上游发版。经过 GitHub Actions 定时跟版。判断是哈希是否命中。结果是本机按名安装升级。
+维护五个软件的 Scoop 清单。输入是上游发版。经过 GitHub Actions 定时跟版。判断是哈希是否命中。结果是本机按名安装升级。
 
 ## 用户约束
 
 - 改完就推送到 GitHub 远端 `inoceanlee/scoop-bucket`，推送属于交付，不再另行确认。（来源：用户明确，校验：2026-12-14）
 - 个人维护的仓库，按 skills 默认统一使用 LF 换行。（来源：用户明确，校验：2026-12-14）
+- 清单写完推送即可，本机下载安装更新由用户自己来。（来源：用户明确，校验：2026-12-14）
 
 ## 关键决策
 
 - 公开独立仓库，不用本地目录。目标是换机复用，本地目录满足不了。
-- 首批只收绿色发版类。Kazumi 用便携 zip。MoeKoe 用安装包内解包法，不跑安装程序。Arke 从上游复制归自己维护。
+- 首批只收绿色发版类。Kazumi 用便携 zip。MoeKoe 用安装包内解包法，不跑安装程序。Arke 从上游复制归自己维护。SayIt 无便携包，走安装包解包路线，不跑安装程序，理由是解包后主程序可独立运行。
 - MoeKoe 跨仓库挂载脚本不抄。用户数据留在 `%APPDATA%\moekoemusic`，更新卸载不受影响。
+- SayIt 设置模型插件留在 `%LOCALAPPDATA%\com.henjicc.sayit`，不做 persist，更新卸载不受影响。
 
 ## 当前状态
 
 - 远端 `inoceanlee/scoop-bucket`，分支 `main`，本地加仓名为 `my-bucket`。
-- 四个清单：arke 0.13.0、kazumi 2.5.0、moekoemusic 1.7.3、roomy 0.1.8。roomy 跟版检查通过，本机已从 `my-bucket` 安装成功。
+- 五个清单：arke 0.13.0、kazumi 2.5.0、moekoemusic 1.7.3、roomy 0.1.8、say-it 2.0.3。say-it 清单已推送，checkver 确认 2.0.3 为最新，待用户本机 `scoop update my-bucket` 后安装。
 - 本机 arke 已用 `my-bucket/arke` 重装到 0.13.0，`scoop status` 显示正常。（来源：本次校验，校验：2026-12-14）
+- 本机 `C:\Users\Inoceanlee\apps\say-it` 手动安装已卸载，目录已清理，用户数据保留，待用户从 `my-bucket` 安装 say-it。（来源：本次校验，校验：2026-12-14）
 - 跟版任务每小时 20 分跑一次，见 `.github/workflows/excavator.yml`。
 
 ## 可复用踩坑
@@ -30,6 +33,8 @@
 - 便携版自带更新要关掉，用 Scoop 接管，否则两边打架。
 - 新清单 push 后本机 bucket 缓存不会自动更新，要先 `scoop update my-bucket` 才能安装。
 - 安装记录仓名与实际仓不一致时 `scoop status` 显示 Manifest removed，用 `scoop install <bucket>/<app>` 重装修复。
+- Tauri NSIS 安装包同样可用 `#/dl.7z` 解包，运行库在 `target\release` 下，`pre_install` 搬到根目录再清掉安装残留，SayIt 靠它装。
+- 官方桶同名 `sayit` 是另一个项目，与 henjicc 说吧无关，检索时注意区分。
 
 ## 文件入口
 
@@ -44,6 +49,8 @@
 | `bucket/moekoemusic.json` | MoeKoe Music 清单 |
 
 | `bucket/roomy.json` | Roomy 清单 |
+
+| `bucket/say-it.json` | 说吧清单，安装包解包 |
 
 | `.github/workflows/excavator.yml` | 每小时跟版任务 |
 
