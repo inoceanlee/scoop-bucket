@@ -13,7 +13,7 @@
 ## 当前状态
 
 - 远端 `inoceanlee/scoop-bucket`，分支 `main`，本地加仓名为 `my-bucket`。
-- 四个清单：arke 0.12.3、kazumi 2.5.0、moekoemusic 1.7.3、roomy 0.1.8，跟版检查全过。
+- 四个清单：arke 0.12.3、kazumi 2.5.0、moekoemusic 1.7.3、roomy 0.1.8。roomy 跟版检查通过。
 - 跟版任务每小时 20 分跑一次，见 `.github/workflows/excavator.yml`。
 
 ## 可复用踩坑
