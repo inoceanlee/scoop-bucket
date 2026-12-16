@@ -1,0 +1,42 @@
+{
+    "version": "2026.12.09",
+    "description": "Windows 10/11 系统精简与隐私设置工具，可移除预装应用、关闭遥测并调整界面选项",
+    "homepage": "https://github.com/Raphire/Win11Debloat",
+    "license": "MIT",
+    "url": "https://github.com/Raphire/Win11Debloat/releases/download/2026.12.09/Win11Debloat.zip",
+    "hash": "6bf14f2dbb1a243ced370064f99a7f5505a5b31f05c7e9903611e475d0e2ed45",
+    "extract_dir": "Win11Debloat-2026.12.09",
+    "pre_install": [
+        "$launcher = @(",
+        "    '@echo off'",
+        "    'cd /d \"%~dp0\"'",
+        "    '\"%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -ExecutionPolicy Bypass -File \"%~dp0Win11Debloat.ps1\" %*'",
+        ") -join \"`r`n\"",
+        "[IO.File]::WriteAllText(\"$dir\\win11debloat.cmd\", $launcher + \"`r`n\", [Text.Encoding]::ASCII)"
+    ],
+    "bin": [
+        [
+            "win11debloat.cmd",
+            "win11debloat"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "Run.bat",
+            "Win11Debloat"
+        ]
+    ],
+    "notes": [
+        "命令行入口 win11debloat 支持上游参数。运行时请求管理员权限；如需恢复系统改动，先用工具内的还原功能再卸载。",
+        "设置、日志和注册表备份保存在 %LOCALAPPDATA%\\Win11Debloat，更新与卸载不受影响。"
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "url": "https://github.com/Raphire/Win11Debloat/releases/download/$version/Win11Debloat.zip",
+        "extract_dir": "Win11Debloat-$version",
+        "hash": {
+            "url": "https://github.com/Raphire/Win11Debloat/releases/download/$version/SHA256SUMS",
+            "regex": "(?m)^([a-fA-F0-9]{64})\\s+Win11Debloat\\.zip\\s*$"
+        }
+    }
+}
