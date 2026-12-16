@@ -14,16 +14,10 @@
         }
     },
     "bin": "argus.exe",
-    "shortcuts": [
-        [
-            "argus.exe",
-            "Argus"
-        ]
-    ],
+    "shortcuts": [["argus.exe", "Argus"]],
     "notes": [
         "免安装版不支持应用内更新，升级请用 scoop update argus。",
-        "设置与历史保存在 %APPDATA%\\dev.argus.taskmanager 与 %LOCALAPPDATA%\\dev.argus.taskmanager，更新保留。",
-        "Scoop 目录当前用户可写，不建议在此版本启用特权服务、内核传感器或替换系统任务管理器；需要这些功能请使用官方安装版。"
+        "设置与历史保存在 %APPDATA%\\dev.argus.taskmanager 与 %LOCALAPPDATA%\\dev.argus.taskmanager，更新保留。"
     ],
     "checkver": {
         "github": "https://github.com/Ray-lea/Argus"
