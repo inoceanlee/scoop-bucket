@@ -20,9 +20,10 @@
 ## 当前状态
 
 - 远端 `inoceanlee/scoop-bucket`，分支 `main`，本地加仓名为 `my-bucket`。
-- 六个清单：arke 0.13.0、argus 0.8.0、kazumi 2.5.0、moekoemusic 1.7.3、roomy 0.1.8、say-it 2.0.3。
+- 六个清单：arke 0.13.2、argus 0.8.0、kazumi 2.5.0、moekoemusic 1.7.3、roomy 0.1.8、say-it 2.1.0。
 - argus 清单已推送，checkver 确认 0.8.0 为最新，尚未在本机安装。（来源：本次校验，校验：2026-12-16）
-- say-it 清单已推送，checkver 确认 2.0.3 为最新，待用户本机 `scoop update my-bucket` 后安装。
+- say-it 清单已推送，checkver 确认 2.1.0 为最新，待用户本机 `scoop update my-bucket` 后安装。
+- arke 清单由跟版任务更新到 0.13.2，待用户自行升级。（来源：本次校验，校验：2026-12-16）
 - 本机 arke 已用 `my-bucket/arke` 重装到 0.13.0，`scoop status` 显示正常。（来源：本次校验，校验：2026-12-14）
 - 本机 `C:\Users\Inoceanlee\apps\say-it` 手动安装已卸载，目录已清理，用户数据保留，待用户从 `my-bucket` 安装 say-it。（来源：本次校验，校验：2026-12-14）
 - 跟版任务每小时 20 分跑一次，见 `.github/workflows/excavator.yml`。
