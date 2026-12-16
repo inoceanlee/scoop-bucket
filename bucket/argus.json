@@ -1,0 +1,49 @@
+{
+    "version": "0.8.0",
+    "description": "现代 Windows 任务管理器，支持进程、性能、服务、启动项、网络连接与历史回溯",
+    "homepage": "https://argustask.com",
+    "license": "AGPL-3.0-or-later",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Ray-lea/Argus/releases/download/v0.8.0/Argus_0.8.0_x64.exe#/argus.exe",
+            "hash": "cb58ed8061b9457cd30c8088fac00eba2efef4f2d23942c8344169c26aae993b"
+        },
+        "arm64": {
+            "url": "https://github.com/Ray-lea/Argus/releases/download/v0.8.0/Argus_0.8.0_arm64.exe#/argus.exe",
+            "hash": "ab54b6219121f622f497afd58c12f42b5ad332bf41c4c1c3f46a0137874918cc"
+        }
+    },
+    "bin": "argus.exe",
+    "shortcuts": [
+        [
+            "argus.exe",
+            "Argus"
+        ]
+    ],
+    "notes": [
+        "免安装版不支持应用内更新，升级请用 scoop update argus。",
+        "设置与历史保存在 %APPDATA%\\dev.argus.taskmanager 与 %LOCALAPPDATA%\\dev.argus.taskmanager，更新保留。",
+        "Scoop 目录当前用户可写，不建议在此版本启用特权服务、内核传感器或替换系统任务管理器；需要这些功能请使用官方安装版。"
+    ],
+    "checkver": {
+        "github": "https://github.com/Ray-lea/Argus"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Ray-lea/Argus/releases/download/v$version/Argus_$version_x64.exe#/argus.exe",
+                "hash": {
+                    "url": "$baseurl/SHA256SUMS.txt",
+                    "regex": "([a-fA-F0-9]{64})\\s+\\*?Argus_$version_x64\\.exe"
+                }
+            },
+            "arm64": {
+                "url": "https://github.com/Ray-lea/Argus/releases/download/v$version/Argus_$version_arm64.exe#/argus.exe",
+                "hash": {
+                    "url": "$baseurl/SHA256SUMS.txt",
+                    "regex": "([a-fA-F0-9]{64})\\s+\\*?Argus_$version_arm64\\.exe"
+                }
+            }
+        }
+    }
+}

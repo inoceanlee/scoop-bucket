@@ -1,12 +1,12 @@
 # scoop-bucket
 
-自用 Scoop 清单仓库。当前收录四个软件。Arke 从上游复制归自己维护。Kazumi 跟随 Predidit/Kazumi 发版。MoeKoe Music 跟随 MoeKoeMusic/MoeKoeMusic 发版。Roomy 跟随 krezio/roomy 发版。
+自用 Scoop 清单仓库。当前收录六个软件。Arke 从上游复制归自己维护。Kazumi 跟随 Predidit/Kazumi 发版。MoeKoe Music 跟随 MoeKoeMusic/MoeKoeMusic 发版。Roomy 跟随 krezio/roomy 发版。说吧跟随 henjicc/say-it 发版。Argus 跟随 Ray-lea/Argus 发版，使用官方免安装版。
 
 ## 使用
 
 ```pwsh
 scoop bucket add io https://github.com/inoceanlee/scoop-bucket
-scoop install io/arke io/kazumi io/moekoemusic io/roomy
+scoop install io/arke io/argus io/kazumi io/moekoemusic io/roomy io/say-it
 scoop update *
 ```
 
