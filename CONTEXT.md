@@ -16,12 +16,13 @@
 - 首批只收绿色发版类。Kazumi 用便携 zip。MoeKoe 用安装包内解包法，不跑安装程序。Arke 从上游复制归自己维护。SayIt 无便携包，走安装包解包路线，不跑安装程序，理由是解包后主程序可独立运行。Argus 用官方免安装单文件 exe，只按标准权限使用；特权服务、内核传感器与任务管理器替换需要官方安装版，理由见可复用踩坑。
 - MoeKoe 跨仓库挂载脚本不抄。用户数据留在 `%APPDATA%\moekoemusic`，更新卸载不受影响。
 - SayIt 设置模型插件留在 `%LOCALAPPDATA%\com.henjicc.sayit`，不做 persist，更新卸载不受影响。
+- Win11Debloat 使用官方发行压缩包，命令行入口由 Windows PowerShell 5.1 启动，运行时自行请求管理员权限。设置、日志和备份留在 `%LOCALAPPDATA%\Win11Debloat`，不做 persist，更新卸载不受影响。
 
 ## 当前状态
 
 - 远端 `inoceanlee/scoop-bucket`，分支 `main`，本地加仓名为 `my-bucket`。
-- 六个清单：arke 0.13.2、argus 0.8.0、kazumi 2.5.0、moekoemusic 1.7.3、roomy 0.1.8、say-it 2.1.0。
-- 本机已通过 `my-bucket` 安装这六个软件，版本与清单一致，`scoop status` 显示正常。（来源：本次校验，校验：2026-12-16）
+- 七个清单：arke 0.13.2、argus 0.8.0、kazumi 2.5.0、moekoemusic 1.7.3、roomy 0.1.8、say-it 2.1.0、win11debloat 2026.12.09。
+- 本机已通过 `my-bucket` 安装原有六个软件（不含 win11debloat），版本与清单一致，`scoop status` 显示正常。（来源：印证，校验：2026-12-16）
 - 跟版任务每小时 20 分跑一次，见 `.github/workflows/excavator.yml`。
 
 ## 可复用踩坑
@@ -36,6 +37,7 @@
 - 安装记录仓名与实际仓不一致时 `scoop status` 显示 Manifest removed，用 `scoop install <bucket>/<app>` 重装修复。
 - Tauri NSIS 安装包同样可用 `#/dl.7z` 解包，运行库在 `target\release` 下，`pre_install` 搬到根目录再清掉安装残留，SayIt 靠它装。
 - 官方桶同名 `sayit` 是另一个项目，与 henjicc 说吧无关，检索时注意区分。
+- Scoop 给 `.ps1` 生成的 shim 优先调用 pwsh。只支持 Windows PowerShell 5.1 的脚本要用 `.cmd` 包装调用 system32 的 powershell.exe，并在 `pre_install` 生成。
 
 ## 文件入口
 
@@ -47,6 +49,7 @@
 | `bucket/moekoemusic.json` | MoeKoe Music 清单 |
 | `bucket/roomy.json` | Roomy 清单 |
 | `bucket/say-it.json` | 说吧清单，安装包解包 |
+| `bucket/win11debloat.json` | Win11Debloat 清单，官方发行压缩包 |
 | `.github/workflows/excavator.yml` | 每小时跟版任务 |
 | `bin/auto-pr.ps1` | 跟版推仓脚本，上游已指向本仓库 |
 
