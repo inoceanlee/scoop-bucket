@@ -1,10 +1,10 @@
 {
-    "version": "2.1.0",
+    "version": "2.2.1",
     "description": "开源免费的全能 AI 语音工具：本地离线识别与微调润色、晃鼠悬浮球、选区改写、智能助手、音视频字幕校对与实时双语字幕",
     "homepage": "https://github.com/henjicc/say-it",
     "license": "GPL-3.0-only",
-    "url": "https://github.com/henjicc/say-it/releases/download/v2.1.0/SayIt_2.1.0_x64-setup.exe#/dl.7z",
-    "hash": "75e6af8b6da6429cc98ee1f2c11c14a33dbc934979e6daf00fac133ae5ae64a7",
+    "url": "https://github.com/henjicc/say-it/releases/download/v2.2.1/SayIt_2.2.1_x64-setup.exe#/dl.7z",
+    "hash": "dcc15eb55ddf3ae0da67421e737f2e0fe87182b62312191736b01c6a7b8dbe06",
     "pre_install": [
         "if (Test-Path \"$dir\\target\") {",
         "    Move-Item \"$dir\\target\\release\\*.dll\" \"$dir\" -Force",
