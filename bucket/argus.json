@@ -1,20 +1,25 @@
 {
-    "version": "0.8.0",
+    "version": "0.9.0",
     "description": "现代 Windows 任务管理器，支持进程、性能、服务、启动项、网络连接与历史回溯",
     "homepage": "https://argustask.com",
     "license": "AGPL-3.0-or-later",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Ray-lea/Argus/releases/download/v0.8.0/Argus_0.8.0_x64.exe#/argus.exe",
-            "hash": "cb58ed8061b9457cd30c8088fac00eba2efef4f2d23942c8344169c26aae993b"
+            "url": "https://github.com/Ray-lea/Argus/releases/download/v0.9.0/Argus_0.9.0_x64.exe#/argus.exe",
+            "hash": "65a94ac27f35051c5f81bb4a95917b99935d23b8edb0b887614996208faa6ff9"
         },
         "arm64": {
-            "url": "https://github.com/Ray-lea/Argus/releases/download/v0.8.0/Argus_0.8.0_arm64.exe#/argus.exe",
-            "hash": "ab54b6219121f622f497afd58c12f42b5ad332bf41c4c1c3f46a0137874918cc"
+            "url": "https://github.com/Ray-lea/Argus/releases/download/v0.9.0/Argus_0.9.0_arm64.exe#/argus.exe",
+            "hash": "e93da8d1798d827b7ed2d09b42ea3e574f1c49ca88be497e7ccf923076921416"
         }
     },
     "bin": "argus.exe",
-    "shortcuts": [["argus.exe", "Argus"]],
+    "shortcuts": [
+        [
+            "argus.exe",
+            "Argus"
+        ]
+    ],
     "notes": [
         "免安装版不支持应用内更新，升级请用 scoop update argus。",
         "设置与历史保存在 %APPDATA%\\dev.argus.taskmanager 与 %LOCALAPPDATA%\\dev.argus.taskmanager，更新保留。"
