@@ -1,16 +1,16 @@
 {
-    "version": "0.9.0",
+    "version": "0.9.1",
     "description": "现代 Windows 任务管理器，支持进程、性能、服务、启动项、网络连接与历史回溯",
     "homepage": "https://argustask.com",
     "license": "AGPL-3.0-or-later",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Ray-lea/Argus/releases/download/v0.9.0/Argus_0.9.0_x64.exe#/argus.exe",
-            "hash": "65a94ac27f35051c5f81bb4a95917b99935d23b8edb0b887614996208faa6ff9"
+            "url": "https://github.com/Ray-lea/Argus/releases/download/v0.9.1/Argus_0.9.1_x64.exe#/argus.exe",
+            "hash": "5a31d747612d70aaa94b4ea3822defb1ca948f0c1aa236446dc56589cd53d541"
         },
         "arm64": {
-            "url": "https://github.com/Ray-lea/Argus/releases/download/v0.9.0/Argus_0.9.0_arm64.exe#/argus.exe",
-            "hash": "e93da8d1798d827b7ed2d09b42ea3e574f1c49ca88be497e7ccf923076921416"
+            "url": "https://github.com/Ray-lea/Argus/releases/download/v0.9.1/Argus_0.9.1_arm64.exe#/argus.exe",
+            "hash": "ccbdd00e3eb15de7643af1c1be4555e1bb2d155b7f01a16e1f401d69706cb77d"
         }
     },
     "bin": "argus.exe",
