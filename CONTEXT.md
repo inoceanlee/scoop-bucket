@@ -2,13 +2,14 @@
 
 ## 项目目标
 
-维护自用软件的 Scoop 清单。输入是上游发版。经过 GitHub Actions 定时跟版。判断是哈希是否命中。结果是本机按名安装升级。
+维护自用软件的 Scoop 清单。输入是上游发版和官网配置。经过 GitHub Actions 定时跟版。判断是上游版本是否更新。结果是本机按名安装升级。
 
 ## 用户约束
 
 - 改完就推送到 GitHub 远端 `inoceanlee/scoop-bucket`，推送属于交付，不再另行确认。（来源：用户明确，校验：2026-12-14）
 - 个人维护的仓库，按 skills 默认统一使用 LF 换行。（来源：用户明确，校验：2026-12-14）
 - 清单写完推送即可，本机下载安装更新由用户自己来。（来源：用户明确，校验：2026-12-14）
+- 仓库为公开仓库。安装包不纳入仓库存储，只维护下载链接和必要脚本。（来源：用户明确 / 本次校验，校验：2026-12-23）
 
 ## 关键决策
 
@@ -17,12 +18,13 @@
 - MoeKoe 跨仓库挂载脚本不抄。用户数据留在 `%APPDATA%\moekoemusic`，更新卸载不受影响。
 - SayIt 设置模型插件留在 `%LOCALAPPDATA%\com.henjicc.sayit`，不做 persist，更新卸载不受影响。
 - Win11Debloat 使用官方发行压缩包，命令行入口由 Windows PowerShell 5.1 启动，运行时自行请求管理员权限。设置、日志和备份留在 `%LOCALAPPDATA%\Win11Debloat`，不做 persist，更新卸载不受影响。
+- QQNT 不保存安装包，也不依赖自建签名服务。清单下载官网 `windowsConfig.js`，`pre_install` 调用官网 `GetSign` 获取临时签名链接并下载最新 x64 安装包。`aria2c` 是可选加速器，缺失时回退 `curl.exe`，再回退 `Invoke-WebRequest`。安装包不加哈希，避免配置更新导致清单漂移。
 
 ## 当前状态
 
 - 远端 `inoceanlee/scoop-bucket`，分支 `main`，本地加仓名为 `my-bucket`。
-- 七个清单：arke 0.13.2、argus 0.8.0、kazumi 2.5.0、moekoemusic 1.7.3、roomy 0.1.8、say-it 2.1.0、win11debloat 2026.12.09。
-- 本机已通过 `my-bucket` 安装原有六个软件（不含 win11debloat），版本与清单一致，`scoop status` 显示正常。（来源：印证，校验：2026-12-16）
+- 八个清单：arke 0.13.2、argus 0.8.0、kazumi 2.5.0、moekoemusic 1.7.3、qq-nt 9.9.38.261216、roomy 0.1.8、say-it 2.1.0、win11debloat 2026.12.09。（来源：本次校验，校验：2026-12-23）
+- 本机已通过 `my-bucket` 安装原有六个软件（不含 win11debloat），版本与清单一致，`scoop status` 显示正常。qq-nt 尚未在本机安装，由用户自行安装。（来源：印证 / 本次校验，校验：2026-12-23）
 - 跟版任务每小时 20 分跑一次，见 `.github/workflows/excavator.yml`。
 
 ## 可复用踩坑
@@ -38,6 +40,10 @@
 - Tauri NSIS 安装包同样可用 `#/dl.7z` 解包，运行库在 `target\release` 下，`pre_install` 搬到根目录再清掉安装残留，SayIt 靠它装。
 - 官方桶同名 `sayit` 是另一个项目，与 henjicc 说吧无关，检索时注意区分。
 - Scoop 给 `.ps1` 生成的 shim 优先调用 pwsh。只支持 Windows PowerShell 5.1 的脚本要用 `.cmd` 包装调用 system32 的 powershell.exe，并在 `pre_install` 生成。
+- 腾讯 QQNT 官方 `windowsConfig.js` 里的 `ntDownloadX64Url` 是裸链接，直接请求返回 403。必须调用 `trpc.qqntv2.urlsign.UrlSign/GetSign` 取得临时签名链接再下载。
+- QQNT 清单的 `url` 指向 `windowsConfig.js`，Scoop 会把它下载到 `$dir\windowsConfig.js`。`pre_install` 解包后删除该文件，`Expand-7zipArchive -ExtractDir 'Files'` 得到 `QQ.exe` 在应用根目录。
+- Scoop 允许清单省略 `hash`，只在安装时打印警告。`windowsConfig.js` 内容会随腾讯发版变化，不加哈希可避免配置变动导致安装失败。
+- 不含 `hash` 的清单不要让 `autoupdate` 写 `url`。Scoop 更新 `url` 时会自动追加 `hash` 更新，并在空 `architecture` 上报错。`autoupdate` 只保留 `notes` 时，`checkver -Update` 仍会更新 `version`。
 
 ## 文件入口
 
@@ -47,6 +53,7 @@
 | `bucket/argus.json` | Argus 清单，官方免安装版 |
 | `bucket/kazumi.json` | Kazumi 清单 |
 | `bucket/moekoemusic.json` | MoeKoe Music 清单 |
+| `bucket/qq-nt.json` | QQNT 清单，官网配置与临时签名下载 |
 | `bucket/roomy.json` | Roomy 清单 |
 | `bucket/say-it.json` | 说吧清单，安装包解包 |
 | `bucket/win11debloat.json` | Win11Debloat 清单，官方发行压缩包 |
@@ -55,4 +62,4 @@
 
 ---
 
-_最后核对：2026-12-16_
+_最后核对：2026-12-23_

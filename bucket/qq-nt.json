@@ -1,0 +1,66 @@
+{
+    "version": "9.9.38.261216",
+    "description": "腾讯 QQ NT 版 Windows 客户端",
+    "homepage": "https://im.qq.com/pcqq/index.shtml",
+    "license": {
+        "identifier": "Proprietary",
+        "url": "https://ti.qq.com/agreement/index.html"
+    },
+    "url": "https://qq-web.cdn-go.cn/im.qq.com_new/latest/rainbow/windowsConfig.js",
+    "pre_install": [
+        "$configPath = Join-Path $dir 'windowsConfig.js'",
+        "$config = Get-Content -LiteralPath $configPath -Raw -Encoding UTF8",
+        "$match = [regex]::Match($config, '\"ntDownloadX64Url\"\\s*:\\s*\"(?<url>https://qqdl\\.gtimg\\.cn/qqfile/QQNT(?:V2)?/(?<release>[\\d.]+)/release/[a-f0-9]+/QQ_(?<fileVersion>[\\d.]+)_(?<build>\\d+)_x64_01\\.exe)\"')",
+        "if (!$match.Success) { throw 'Unable to find the QQ x64 download URL in windowsConfig.js.' }",
+        "$detectedVersion = \"$($match.Groups['release'].Value).$($match.Groups['build'].Value)\"",
+        "if ($detectedVersion -ne $version) { throw \"QQ download version $detectedVersion does not match manifest version $version.\" }",
+        "$downloadUrl = $match.Groups['url'].Value",
+        "$signHeaders = @{ 'x-oidb' = '{\"uint32_command\":\"0x9b8e\",\"uint32_service_type\":1}'; 'Origin' = 'https://im.qq.com'; 'Referer' = 'https://im.qq.com/' }",
+        "$signBody = @{ url = $downloadUrl } | ConvertTo-Json -Compress",
+        "$signResponse = Invoke-RestMethod -Method Post -Uri 'https://im.qq.com/http2rpc/gotrpc/noauth/trpc.qqntv2.urlsign.UrlSign/GetSign' -ContentType 'application/json' -Headers $signHeaders -Body $signBody",
+        "if ($signResponse.retcode -ne 0 -or !$signResponse.data.url) { throw \"Failed to sign QQ download URL: $($signResponse.message)\" }",
+        "$signedUrl = $signResponse.data.url",
+        "$downloaded = Join-Path $dir 'dl.7z'",
+        "$aria2 = Get-Command aria2c -CommandType Application -ErrorAction SilentlyContinue",
+        "if ($aria2) {",
+        "    & $aria2.Source \"--dir=$dir\" '--out=dl.7z' '--allow-overwrite=true' '--auto-file-renaming=false' '--continue=true' '--max-tries=3' '--retry-wait=2' '--summary-interval=0' $signedUrl",
+        "}",
+        "$downloadedOk = $aria2 -and ($LASTEXITCODE -eq 0) -and (Test-Path -LiteralPath $downloaded) -and ((Get-Item -LiteralPath $downloaded).Length -gt 0)",
+        "if (!$downloadedOk) {",
+        "    Remove-Item -LiteralPath $downloaded, \"$downloaded.aria2\" -Force -ErrorAction SilentlyContinue",
+        "    $curl = Get-Command curl.exe -CommandType Application -ErrorAction SilentlyContinue",
+        "    if ($curl) {",
+        "        & $curl.Source '--fail' '--location' '--retry' '3' '--retry-delay' '2' '--output' $downloaded $signedUrl",
+        "    }",
+        "    $downloadedOk = $curl -and ($LASTEXITCODE -eq 0) -and (Test-Path -LiteralPath $downloaded) -and ((Get-Item -LiteralPath $downloaded).Length -gt 0)",
+        "}",
+        "if (!$downloadedOk) {",
+        "    Remove-Item -LiteralPath $downloaded -Force -ErrorAction SilentlyContinue",
+        "    Invoke-WebRequest -Uri $signedUrl -OutFile $downloaded -UseBasicParsing",
+        "}",
+        "if (!(Test-Path -LiteralPath $downloaded) -or (Get-Item -LiteralPath $downloaded).Length -eq 0) { throw 'QQ installer download failed.' }",
+        "Expand-7zipArchive -Path $downloaded -DestinationPath $dir -ExtractDir 'Files' -Removal",
+        "Remove-Item -LiteralPath $configPath -Force"
+    ],
+    "shortcuts": [
+        [
+            "QQ.exe",
+            "QQ"
+        ]
+    ],
+    "notes": [
+        "安装时从腾讯官网配置解析最新版本，并通过官网接口获取临时签名链接下载。",
+        "更新或卸载前请先退出 QQ。用户数据保存在默认目录，不受 Scoop 更新影响。"
+    ],
+    "checkver": {
+        "url": "https://qq-web.cdn-go.cn/im.qq.com_new/latest/rainbow/windowsConfig.js",
+        "regex": "QQNT(?:V2)?/([\\d.]+)/release/[a-f0-9]+/QQ_([\\d.]+)_(\\d+)_x64_01\\.exe",
+        "replace": "${2}.${3}"
+    },
+    "autoupdate": {
+        "notes": [
+            "安装时从腾讯官网配置解析最新版本，并通过官网接口获取临时签名链接下载。",
+            "更新或卸载前请先退出 QQ。用户数据保存在默认目录，不受 Scoop 更新影响。"
+        ]
+    }
+}
