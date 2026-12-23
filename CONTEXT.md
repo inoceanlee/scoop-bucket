@@ -23,8 +23,9 @@
 ## 当前状态
 
 - 远端 `inoceanlee/scoop-bucket`，分支 `main`，本地加仓名为 `my-bucket`。
-- 八个清单：arke 0.13.2、argus 0.8.0、kazumi 2.5.0、moekoemusic 1.7.3、qq-nt 9.9.38.261216、roomy 0.1.8、say-it 2.1.0、win11debloat 2026.12.09。（来源：本次校验，校验：2026-12-23）
-- 本机已通过 `my-bucket` 安装原有六个软件（不含 win11debloat），版本与清单一致，`scoop status` 显示正常。qq-nt 尚未在本机安装，由用户自行安装。（来源：印证 / 本次校验，校验：2026-12-23）
+- 八个清单：arke 0.14.2、argus 0.9.2、kazumi 2.5.1、moekoemusic 1.7.3、qq-nt 9.9.38.261216、roomy 0.1.9、say-it 2.2.12、win11debloat 2026.12.09。（来源：本次校验，校验：2026-12-23）
+- 2026-12-16 核对时，本机已通过 `my-bucket` 安装原有六个软件（不含 win11debloat），版本与当时清单一致。（来源：印证，校验：2026-12-16）
+- qq-nt 尚未在本机安装，由用户自行安装。（来源：本次校验，校验：2026-12-23）
 - 跟版任务每小时 20 分跑一次，见 `.github/workflows/excavator.yml`。
 
 ## 可复用踩坑
