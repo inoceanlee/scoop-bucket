@@ -1,13 +1,13 @@
 {
-    "version": "1.7.3",
+    "version": "1.7.4",
     "description": "开源简洁高颜值的酷狗第三方客户端",
     "homepage": "https://music.moekoe.cn/",
     "license": {
         "identifier": "GPL-2.0-only",
         "url": "https://github.com/MoeKoeMusic/MoeKoeMusic"
     },
-    "url": "https://github.com/MoeKoeMusic/MoeKoeMusic/releases/download/v1.7.3/MoeKoe_Music_Setup_v1.7.3.exe#/dl.7z",
-    "hash": "83485a661bbc3a1ec11bcbc448404c0b38dcd66b84966487a0a0c0f31ec57465",
+    "url": "https://github.com/MoeKoeMusic/MoeKoeMusic/releases/download/v1.7.4/MoeKoe_Music_Setup_v1.7.4.exe#/dl.7z",
+    "hash": "74d436d4ea7dffd6a554871545ef5a32417759ba7d27b535d5aed4a5f120adec",
     "architecture": {
         "64bit": {
             "pre_install": [
