@@ -164,10 +164,7 @@
         ]
     ],
     "notes": [
-        "安装时从 Citro Labs 更新服务下载约 382 MB 浏览器包并校验 SHA256，首次启动需在界面完成 onboarding。",
-        "ego、ego-lite 与 ego-browser 命令由本清单的 shim 提供，升级或重装前请先完全退出 ego lite。",
-        "清单版本取安装器版本与更新服务载荷版本中的较高者，实际浏览器版本可用 ego-browser --version 查看。",
-        "首次启动会创建 ~/.local/share/ego 目录链接并写入用户 PATH，卸载时只清理指向本桶的链接，不移除 PATH 项。",
+        "首次启动需在界面完成 onboarding；升级或重装前请先完全退出 ego lite。",
         "用户数据保存在用户目录，Scoop 升级与卸载不触碰应用目录之外的数据。"
     ],
     "checkver": {
