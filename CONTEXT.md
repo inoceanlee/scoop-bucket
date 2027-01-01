@@ -20,17 +20,17 @@
 - Argus 用官方免安装版，只按标准权限使用；需要特权功能时用官方安装版。
 - QQNT 安装包不加哈希，避免配置更新导致清单漂移。
 - ego lite 用解包法，避开官方安装器的 EgoUpdater 服务、注册表与 UAC。
+- 公共下载和解包清理放在 `scripts/`，清单 hook 通过 `$scoopdir\buckets\$bucket\scripts\...` 加载；清单必须通过 bucket 安装。
 
 ## 当前状态
 
 - 远端 `inoceanlee/scoop-bucket`，分支 `main`，本地加仓名为 `my-bucket`。
 - 九个清单：arke、argus、ego-lite、kazumi、moekoemusic、qq-nt、roomy、say-it、win11debloat。
-- 原有八个清单已通过 `my-bucket` 安装；ego-lite 本机安装由用户执行。
+- 九个清单均已通过 `my-bucket` 安装，本机桶已同步共享脚本。（来源：本次校验，校验：2027-01-02）
 - 跟版任务每小时 20 分跑一次，见 `.github/workflows/excavator.yml`。
 
 ## 可复用踩坑
 
-- 清单共享脚本放在仓库 `scripts/`，hook 用 `$scoopdir\buckets\$bucket\scripts\...` 加载；清单必须通过 bucket 安装。
 - `#/dl.7z` 后缀让 Scoop 只解包不运行安装程序。
 - 地址带 `#` 片段时 `checkver` 推不出仓库，要显式写仓库地址。
 - 清单哈希先抄可信仓库再对官方接口，两处一致才用。
