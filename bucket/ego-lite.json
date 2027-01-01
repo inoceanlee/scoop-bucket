@@ -1,0 +1,185 @@
+{
+    "version": "0.6.6.32",
+    "description": "面向 AI Agent 的浏览器，人工与 Agent 在独立 Space 中并行浏览和自动化",
+    "homepage": "https://lite.ego.app/",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://cdn.ego.app/setup/windows/x64/egoliteSetup.exe",
+            "hash": "5ba7bbbc78b8a9edbe7b4d4f2c26607d823b048e638414861d5bac1fc63067d4"
+        }
+    },
+    "installer": {
+        "script": [
+            "$ErrorActionPreference = 'Stop'",
+            "$config = @{",
+            "    serviceUrl = 'https://update.citrolabs.ai/service/update2'",
+            "    appId = '{712B23BF-E734-4038-BE42-D5736B6D9570}'",
+            "    protocol = '4.0'",
+            "    acceptFormat = 'crx3,download,puff,run,xz,zucc'",
+            "    osPlatform = 'Windows'",
+            "    osArch = 'x86_64'",
+            "    osVersion = '10.0.22000'",
+            "    arch = 'x64'",
+            "}",
+            "function Get-UpdateCheck {",
+            "    $request = @{",
+            "        apps = @(@{ appid = $config.appId; version = '0.0.0.0'; updatecheck = @{ sameversionupdate = $true } })",
+            "        arch = $config.arch",
+            "        os = @{ platform = $config.osPlatform; arch = $config.osArch; version = $config.osVersion }",
+            "        protocol = $config.protocol",
+            "        acceptformat = $config.acceptFormat",
+            "    }",
+            "    $body = @{ request = $request } | ConvertTo-Json -Depth 5",
+            "    $response = Invoke-WebRequest -Uri $config.serviceUrl -Method Post -Body $body -ContentType 'application/json' -UseBasicParsing -TimeoutSec 30",
+            "    $parsed = ($response.Content -replace '^[^{\\[]+', '') | ConvertFrom-Json",
+            "    if (!$parsed.response -or !$parsed.response.apps -or !$parsed.response.apps[0].updatecheck) { throw 'The ego lite update service returned no update check.' }",
+            "    return $parsed.response.apps[0].updatecheck",
+            "}",
+            "function Get-DownloadOperation {",
+            "    param([Parameter(Mandatory = $true)] $Check)",
+            "    $operation = @($Check.pipelines | ForEach-Object { $_.operations }) | Where-Object { $_.type -eq 'download' } | Select-Object -First 1",
+            "    if (!$operation -or !$operation.urls -or !$operation.urls[0].url) { throw 'The ego lite update service returned no download URL.' }",
+            "    if (!$operation.out -or !$operation.out.sha256) { throw 'The ego lite update service returned no package SHA256.' }",
+            "    return $operation",
+            "}",
+            "function Save-Package {",
+            "    param([Parameter(Mandatory = $true)] [string]$Url, [Parameter(Mandatory = $true)] [string]$Destination)",
+            "    $downloaded = $false",
+            "    $curl = Get-Command curl.exe -CommandType Application -ErrorAction SilentlyContinue",
+            "    if ($curl) {",
+            "        & $curl.Source '--fail' '--location' '--connect-timeout' '15' '--retry' '3' '--retry-delay' '2' '--output' $Destination $Url",
+            "        $downloaded = ($LASTEXITCODE -eq 0) -and (Test-Path -LiteralPath $Destination) -and ((Get-Item -LiteralPath $Destination).Length -gt 0)",
+            "    }",
+            "    if (!$downloaded) {",
+            "        if (Test-Path -LiteralPath $Destination) { Remove-Item -LiteralPath $Destination -Force }",
+            "        Invoke-WebRequest -Uri $Url -OutFile $Destination -UseBasicParsing",
+            "    }",
+            "    if (!(Test-Path -LiteralPath $Destination) -or (Get-Item -LiteralPath $Destination).Length -eq 0) { throw 'Failed to download the ego lite package.' }",
+            "}",
+            "function Assert-PackageHash {",
+            "    param([Parameter(Mandatory = $true)] [string]$Path, [Parameter(Mandatory = $true)] [string]$Expected)",
+            "    $actual = (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLowerInvariant()",
+            "    $expectedValue = $Expected.ToLowerInvariant()",
+            "    if ($actual -ne $expectedValue) { throw \"Hash mismatch for the ego lite package: expected $expectedValue, got $actual.\" }",
+            "}",
+            "function Convert-Crx3ToZip {",
+            "    param([Parameter(Mandatory = $true)] [string]$Source, [Parameter(Mandatory = $true)] [string]$Destination)",
+            "    $stream = [System.IO.File]::OpenRead($Source)",
+            "    try {",
+            "        $header = New-Object byte[] 12",
+            "        if ($stream.Read($header, 0, 12) -ne 12 -or [System.BitConverter]::ToUInt32($header, 0) -ne 0x34327243) { throw 'The ego lite package is not a CRX3 file.' }",
+            "        $headerLength = [System.BitConverter]::ToUInt32($header, 8)",
+            "        $stream.Seek(12 + $headerLength, [System.IO.SeekOrigin]::Begin) | Out-Null",
+            "        $output = [System.IO.File]::Create($Destination)",
+            "        try { $stream.CopyTo($output) } finally { $output.Dispose() }",
+            "    } finally { $stream.Dispose() }",
+            "}",
+            "$check = Get-UpdateCheck",
+            "$operation = Get-DownloadOperation -Check $check",
+            "$crx = Join-Path $dir 'package.crx3'",
+            "$zip = Join-Path $dir 'package.zip'",
+            "Write-Host 'Downloading ego lite package...'",
+            "Save-Package -Url $operation.urls[0].url -Destination $crx",
+            "Assert-PackageHash -Path $crx -Expected ([string]$operation.out.sha256)",
+            "Convert-Crx3ToZip -Source $crx -Destination $zip",
+            "Remove-Item -LiteralPath $crx -Force",
+            "Write-Host 'Extracting ego lite...'",
+            "Expand-7zipArchive -Path $zip -DestinationPath $dir -Removal",
+            "$mini = Join-Path $dir 'mini_installer_uncompressed.exe'",
+            "if (!(Test-Path -LiteralPath $mini -PathType Leaf)) { throw 'Failed to locate the ego lite browser payload in the package.' }",
+            "Expand-7zipArchive -Path $mini -DestinationPath $dir -ExtractDir 'Chrome-bin' -Removal",
+            "$helper = Get-ChildItem -Path $dir -Filter 'ego-browser.exe' -Recurse -File | Select-Object -First 1",
+            "if (!$helper) { throw 'Failed to locate ego-browser.exe in the ego lite browser payload.' }",
+            "Copy-Item -LiteralPath $helper.FullName -Destination (Join-Path $dir 'ego-browser.exe') -Force",
+            "$stub = Join-Path $dir 'egoliteSetup.exe'",
+            "if (Test-Path -LiteralPath $stub) { Remove-Item -LiteralPath $stub -Force }",
+            "if (!(Test-Path -LiteralPath (Join-Path $dir 'ego.exe') -PathType Leaf)) { throw 'ego lite installation failed: ego.exe was not extracted.' }"
+        ]
+    },
+    "post_install": [
+        "$ErrorActionPreference = 'Stop'",
+        "$root = (Get-Item -LiteralPath $dir).FullName",
+        "$cli = Get-ChildItem -LiteralPath $root -Filter 'ego-browser.exe' -Recurse -File | Where-Object { $_.DirectoryName -ne $root } | Select-Object -First 1",
+        "$egoHome = Join-Path $env:USERPROFILE '.local/share/ego'",
+        "$active = Join-Path $egoHome 'active_version_dir'",
+        "if ((Test-Path -LiteralPath $active) -and $cli) {",
+        "    $item = Get-Item -LiteralPath $active -Force",
+        "    if (($item.LinkType -eq 'Junction') -and (([string]$item.Target) -ne $cli.DirectoryName)) {",
+        "        [System.IO.Directory]::Delete($active)",
+        "        New-Item -ItemType Junction -Path $active -Target $cli.DirectoryName | Out-Null",
+        "    }",
+        "}"
+    ],
+    "uninstaller": {
+        "script": [
+            "$ErrorActionPreference = 'Stop'",
+            "$egoHome = Join-Path $env:USERPROFILE '.local/share/ego'",
+            "$active = Join-Path $egoHome 'active_version_dir'",
+            "if (Test-Path -LiteralPath $active) {",
+            "    $item = Get-Item -LiteralPath $active -Force",
+            "    if (($item.LinkType -eq 'Junction') -and (([string]$item.Target) -like \"$scoopdir\\apps\\$app\\*\")) {",
+            "        foreach ($link in @($active, (Join-Path $egoHome 'ego-skills'))) {",
+            "            if (Test-Path -LiteralPath $link) {",
+            "                $entry = Get-Item -LiteralPath $link -Force",
+            "                if ($entry.LinkType -eq 'Junction') { [System.IO.Directory]::Delete($link) }",
+            "            }",
+            "        }",
+            "        if (@(Get-ChildItem -LiteralPath $egoHome -Force).Count -eq 0) { Remove-Item -LiteralPath $egoHome -Force }",
+            "    }",
+            "}"
+        ]
+    },
+    "bin": [
+        [
+            "ego.exe",
+            "ego"
+        ],
+        [
+            "ego.exe",
+            "ego-lite"
+        ],
+        "ego-browser.exe"
+    ],
+    "shortcuts": [
+        [
+            "ego.exe",
+            "ego lite"
+        ]
+    ],
+    "notes": [
+        "安装时从 Citro Labs 更新服务下载约 382 MB 浏览器包并校验 SHA256，首次启动需在界面完成 onboarding。",
+        "ego、ego-lite 与 ego-browser 命令由本清单的 shim 提供，升级或重装前请先完全退出 ego lite。",
+        "清单版本取安装器版本与更新服务载荷版本中的较高者，实际浏览器版本可用 ego-browser --version 查看。",
+        "首次启动会创建 ~/.local/share/ego 目录链接并写入用户 PATH，卸载时只清理指向本桶的链接，不移除 PATH 项。",
+        "用户数据保存在用户目录，Scoop 升级与卸载不触碰应用目录之外的数据。"
+    ],
+    "checkver": {
+        "script": [
+            "$ErrorActionPreference = 'Stop'",
+            "$serviceUrl = 'https://update.citrolabs.ai/service/update2'",
+            "$installerUrl = 'https://cdn.ego.app/setup/windows/x64/egoliteSetup.exe'",
+            "$appId = '{712B23BF-E734-4038-BE42-D5736B6D9570}'",
+            "$body = @{ request = @{ protocol = '4.0'; acceptformat = 'crx3,download,puff,run,xz,zucc'; os = @{ platform = 'Windows'; arch = 'x86_64'; version = '10.0.22000' }; arch = 'x64'; apps = @(@{ appid = $appId; version = '0.0.0.0'; updatecheck = @{ sameversionupdate = $true } }) } } | ConvertTo-Json -Depth 5",
+            "$payloadVersion = $null",
+            "try {",
+            "    $response = Invoke-WebRequest -Uri $serviceUrl -Method Post -Body $body -ContentType 'application/json' -UseBasicParsing -TimeoutSec 30",
+            "    $payloadVersion = [string]((($response.Content -replace '^[^{\\[]+', '') | ConvertFrom-Json).response.apps[0].updatecheck.nextversion)",
+            "    if ($payloadVersion -notmatch '^\\d+(\\.\\d+)+$') { $payloadVersion = $null }",
+            "} catch {",
+            "    Write-Warning \"ego-lite checkver: update service query failed: $($_.Exception.Message)\"",
+            "}",
+            "$installerVersion = [string](Invoke-WebRequest -Uri $installerUrl -Method Head -UseBasicParsing -TimeoutSec 30).Headers['x-amz-meta-omaha-version']",
+            "if ($installerVersion -notmatch '^\\d+(\\.\\d+)+$') { throw 'Unable to read the ego lite installer version.' }",
+            "if ($payloadVersion -and ([version]$payloadVersion -gt [version]$installerVersion)) { $payloadVersion } else { $installerVersion }"
+        ],
+        "regex": "([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://cdn.ego.app/setup/windows/x64/egoliteSetup.exe"
+            }
+        }
+    }
+}
