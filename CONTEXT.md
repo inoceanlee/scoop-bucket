@@ -30,6 +30,7 @@
 
 ## 可复用踩坑
 
+- 清单共享脚本放在仓库 `scripts/`，hook 用 `$scoopdir\buckets\$bucket\scripts\...` 加载；清单必须通过 bucket 安装。
 - `#/dl.7z` 后缀让 Scoop 只解包不运行安装程序。
 - 地址带 `#` 片段时 `checkver` 推不出仓库，要显式写仓库地址。
 - 清单哈希先抄可信仓库再对官方接口，两处一致才用。
@@ -50,8 +51,10 @@
 | 文件或目录 | 说明 |
 |---|---|
 | `bucket/` | 九个软件的清单 |
-| `bin/Invoke-ScoopBucketCommand.ps1` | 公共 Scoop 命令转发脚本 |
-| `bin/auto-pr.ps1` | 跟版推仓脚本 |
+| `scripts/download.ps1` | 公共下载函数，继承 Scoop 的 aria2 配置并回退 curl 和 Invoke-WebRequest |
+| `scripts/extraction.ps1` | 公共解包残留清理函数 |
+| `test/test.ps1` | CI 清单校验入口 |
+| `Scoop-Bucket.Tests.ps1` | 清单校验用例 |
 | `.github/workflows/excavator.yml` | 每小时跟版任务 |
 
 ---
