@@ -8,20 +8,12 @@
     },
     "url": "https://github.com/MoeKoeMusic/MoeKoeMusic/releases/download/v1.7.4/MoeKoe_Music_Setup_v1.7.4.exe#/dl.7z",
     "hash": "74d436d4ea7dffd6a554871545ef5a32417759ba7d27b535d5aed4a5f120adec",
-    "architecture": {
-        "64bit": {
-            "pre_install": [
-                "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\"",
-                "Remove-Item \"$dir\\`$*\" -Force -Recurse"
-            ]
-        },
-        "32bit": {
-            "pre_install": [
-                "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-32.7z\" \"$dir\"",
-                "Remove-Item \"$dir\\`$*\" -Force -Recurse"
-            ]
-        }
-    },
+    "pre_install": [
+        "$ErrorActionPreference = 'Stop'",
+        "$appArchive = Join-Path $dir \"`$PLUGINSDIR\\app-$($architecture -replace 'bit', '').7z\"",
+        "Expand-7zipArchive -Path $appArchive -DestinationPath $dir",
+        "Get-ChildItem -LiteralPath $dir -Force | Where-Object { $_.Name -like '`$*' } | Remove-Item -Recurse -Force"
+    ],
     "shortcuts": [
         [
             "MoeKoe Music.exe",

@@ -7,6 +7,7 @@
     "hash": "bb880f7b5ae75614c084f69cf388dc04e58cb5487121a2a77bd5d8e507595e0d",
     "extract_dir": "Win11Debloat-2026.12.28",
     "pre_install": [
+        "$ErrorActionPreference = 'Stop'",
         "$launcher = @(",
         "    '@echo off'",
         "    'cd /d \"%~dp0\"'",

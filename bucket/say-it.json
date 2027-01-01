@@ -6,12 +6,15 @@
     "url": "https://github.com/henjicc/say-it/releases/download/v2.2.12/SayIt_2.2.12_x64-setup.exe#/dl.7z",
     "hash": "8c58bb3bce64ba9699801e3e90fe7029f0ea4c6d0e24dd2968ff3173bc35e314",
     "pre_install": [
+        "$ErrorActionPreference = 'Stop'",
         "if (Test-Path \"$dir\\target\") {",
         "    Move-Item \"$dir\\target\\release\\*.dll\" \"$dir\" -Force",
         "    Remove-Item \"$dir\\target\" -Recurse -Force",
         "}",
-        "Remove-Item \"$dir\\`$*\" -Recurse -Force -ErrorAction SilentlyContinue",
-        "Remove-Item \"$dir\\uninstall.exe\" -Force -ErrorAction SilentlyContinue"
+        "Get-ChildItem -Path \"$dir\\`$*\" -Force | Remove-Item -Recurse -Force",
+        "if (Test-Path -LiteralPath \"$dir\\uninstall.exe\") {",
+        "    Remove-Item -LiteralPath \"$dir\\uninstall.exe\" -Force",
+        "}"
     ],
     "shortcuts": [
         [
