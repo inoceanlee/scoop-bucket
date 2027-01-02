@@ -12,6 +12,7 @@
 - 仓库为公开仓库，安装包不纳入仓库存储，只维护下载链接和必要脚本。（来源：用户明确 / 本次校验，校验：2026-12-23）
 - 项目代码遵守 code-rules，诊断设施不适用。（来源：用户明确，校验：2027-01-02）
 - 任务完成后必须自动按 project-context 同步 CONTEXT.md，无需用户提醒。（来源：用户明确，校验：2027-01-02）
+- 清单 `notes` 只写 Scoop 接管相关注意事项，不写软件用法。（来源：用户明确，校验：2027-01-02）
 
 ## 关键决策
 
@@ -27,7 +28,7 @@
 
 - 远端 `inoceanlee/scoop-bucket`，分支 `main`，本地加仓名为 `my-bucket`。
 - 十个清单：arke、argus、ego-lite、kazumi、locksmith、moekoemusic、qq-nt、roomy、say-it、win11debloat。
-- 原有九个清单均已通过 `my-bucket` 安装，本机桶已同步共享脚本；locksmith 清单已提交推送，尚未本机安装。（来源：本次校验，校验：2027-01-02）
+- 十个清单均已通过 `my-bucket` 安装，本机桶已同步共享脚本。（来源：用户明确 / 本次校验，校验：2027-01-02）
 - ego lite 已按本桶重装，卸载脚本与 `post_install` 均正常执行，更新登记 `pv` 与已装版本 `0.6.6.32` 一致。（来源：本次校验，校验：2027-01-02）
 - 跟版任务每小时 20 分跑一次，见 `.github/workflows/excavator.yml`。
 
