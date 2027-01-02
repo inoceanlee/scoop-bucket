@@ -1,0 +1,39 @@
+{
+    "version": "0.2.0",
+    "description": "查找占用文件或目录的 Windows 进程",
+    "homepage": "https://github.com/wangfu91/locksmith",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/wangfu91/locksmith/releases/download/v0.2.0/locksmith_x64.exe#/locksmith.exe",
+            "hash": "ef34e0ab523d085c6550eba743d36d6dcfa7240a437c073558222210a6d036a0"
+        },
+        "arm64": {
+            "url": "https://github.com/wangfu91/locksmith/releases/download/v0.2.0/locksmith_arm64.exe#/locksmith.exe",
+            "hash": "8160d736b516ae9f1a45da5c3fb084f6bd0956640bed8ac880dd5e5ec1cecb6a"
+        }
+    },
+    "bin": "locksmith.exe",
+    "notes": "使用 locksmith <路径> 查找占用进程；--kill 会请求确认并强制结束匹配进程，可能丢失未保存数据。",
+    "checkver": {
+        "github": "https://github.com/wangfu91/locksmith"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/wangfu91/locksmith/releases/download/v$version/locksmith_x64.exe#/locksmith.exe",
+                "hash": {
+                    "url": "$baseurl/SHA256SUMS.txt",
+                    "regex": "([a-fA-F0-9]{64})\\s+\\*?locksmith_x64\\.exe"
+                }
+            },
+            "arm64": {
+                "url": "https://github.com/wangfu91/locksmith/releases/download/v$version/locksmith_arm64.exe#/locksmith.exe",
+                "hash": {
+                    "url": "$baseurl/SHA256SUMS.txt",
+                    "regex": "([a-fA-F0-9]{64})\\s+\\*?locksmith_arm64\\.exe"
+                }
+            }
+        }
+    }
+}

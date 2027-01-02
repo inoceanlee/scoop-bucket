@@ -25,8 +25,8 @@
 ## 当前状态
 
 - 远端 `inoceanlee/scoop-bucket`，分支 `main`，本地加仓名为 `my-bucket`。
-- 九个清单：arke、argus、ego-lite、kazumi、moekoemusic、qq-nt、roomy、say-it、win11debloat。
-- 九个清单均已通过 `my-bucket` 安装，本机桶已同步共享脚本。（来源：本次校验，校验：2027-01-02）
+- 十个清单：arke、argus、ego-lite、kazumi、locksmith、moekoemusic、qq-nt、roomy、say-it、win11debloat。
+- 原有九个清单均已通过 `my-bucket` 安装，本机桶已同步共享脚本；locksmith 新建清单，尚未安装。（来源：本次校验，校验：2027-01-02）
 - ego lite 已按本桶重装，卸载脚本与 `post_install` 均正常执行，更新登记 `pv` 与已装版本 `0.6.6.32` 一致。（来源：本次校验，校验：2027-01-02）
 - 跟版任务每小时 20 分跑一次，见 `.github/workflows/excavator.yml`。
 
@@ -34,7 +34,7 @@
 
 - `#/dl.7z` 后缀让 Scoop 只解包不运行安装程序。
 - 地址带 `#` 片段时 `checkver` 推不出仓库，要显式写仓库地址。
-- 清单哈希先抄可信仓库再对官方接口，两处一致才用。
+- 清单哈希至少两处独立来源一致才用，来源包括可信仓库、官方校验文件与 GitHub Release 摘要。
 - GitHub Release 提供 `SHA256SUMS.txt` 时，`autoupdate` 可按架构写 `hash.url` 与 `regex`。
 - 便携版自带更新要关掉，用 Scoop 接管。Argus 免安装版不支持应用内更新。
 - Scoop 目录当前用户可写；需要特权功能时用官方安装版，避免免安装 exe 借管理员授权提权。
@@ -52,7 +52,7 @@
 
 | 文件或目录 | 说明 |
 |---|---|
-| `bucket/` | 九个软件的清单 |
+| `bucket/` | 十个软件的清单 |
 | `scripts/download.ps1` | 公共下载函数，继承 Scoop 的 aria2 配置并回退 curl 和 Invoke-WebRequest |
 | `scripts/extraction.ps1` | 公共解包残留清理函数 |
 | `test/test.ps1` | CI 清单校验入口 |
