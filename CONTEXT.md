@@ -19,7 +19,7 @@
 - 用户数据不放进 persist，留在用户目录，更新卸载不受影响。
 - Argus 用官方免安装版，只按标准权限使用；需要特权功能时用官方安装版。
 - QQNT 安装包不加哈希，避免配置更新导致清单漂移。
-- ego lite 用解包法，避开官方安装器的 EgoUpdater 服务、注册表与 UAC。
+- ego lite 解包法避开官方安装器的 EgoUpdater 服务与 UAC，只写入浏览器判定更新所需的已安装版本登记。
 - 公共下载和解包清理放在 `scripts/`，清单 hook 通过 `$scoopdir\buckets\$bucket\scripts\...` 加载；清单必须通过 bucket 安装。
 
 ## 当前状态
@@ -44,6 +44,7 @@
 - QQNT 清单的 `url` 指 `windowsConfig.js`，不加哈希；`autoupdate` 不写 `url`。
 - 不含 `hash` 的清单不要让 `autoupdate` 写 `url`。
 - ego lite 更新接口请求必须带 `version` 与 `os.version`，否则返回旧版本号；载荷 SHA256 在 `out.sha256`；版本取安装器头与更新接口较高者。
+- ego lite 解包安装不写官方更新登记时，Chromium 会把读不到已安装版本当成有更新，界面显示“重新启动即可更新”；安装时写 `HKCU\Software\Citro Labs\Update\Clients\{A1C510F7-9F72-4268-BFF2-1483F1902A8B}` 的 `pv`，卸载时只清理与当前版本一致的 `pv`。
 - ego lite 升级需修复 `~/.local/share/ego/active_version_dir` 链接；卸载只清理指向本桶的链接，不移除 PATH 项。
 
 ## 文件入口
