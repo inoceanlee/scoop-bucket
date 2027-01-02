@@ -11,6 +11,7 @@
 - 清单写完推送即可，本机下载安装更新由用户自己来。（来源：用户明确，校验：2026-12-14）
 - 仓库为公开仓库，安装包不纳入仓库存储，只维护下载链接和必要脚本。（来源：用户明确 / 本次校验，校验：2026-12-23）
 - 项目代码遵守 code-rules，诊断设施不适用。（来源：用户明确，校验：2027-01-02）
+- 任务完成后必须自动按 project-context 同步 CONTEXT.md，无需用户提醒。（来源：用户明确，校验：2027-01-02）
 
 ## 关键决策
 
@@ -26,7 +27,7 @@
 
 - 远端 `inoceanlee/scoop-bucket`，分支 `main`，本地加仓名为 `my-bucket`。
 - 十个清单：arke、argus、ego-lite、kazumi、locksmith、moekoemusic、qq-nt、roomy、say-it、win11debloat。
-- 原有九个清单均已通过 `my-bucket` 安装，本机桶已同步共享脚本；locksmith 新建清单，尚未安装。（来源：本次校验，校验：2027-01-02）
+- 原有九个清单均已通过 `my-bucket` 安装，本机桶已同步共享脚本；locksmith 清单已提交推送，尚未本机安装。（来源：本次校验，校验：2027-01-02）
 - ego lite 已按本桶重装，卸载脚本与 `post_install` 均正常执行，更新登记 `pv` 与已装版本 `0.6.6.32` 一致。（来源：本次校验，校验：2027-01-02）
 - 跟版任务每小时 20 分跑一次，见 `.github/workflows/excavator.yml`。
 
@@ -36,9 +37,11 @@
 - 地址带 `#` 片段时 `checkver` 推不出仓库，要显式写仓库地址。
 - 清单哈希至少两处独立来源一致才用，来源包括可信仓库、官方校验文件与 GitHub Release 摘要。
 - GitHub Release 提供 `SHA256SUMS.txt` 时，`autoupdate` 可按架构写 `hash.url` 与 `regex`。
+- 可用 `checkver.ps1 -ForceUpdate` 在临时副本验证自动更新，生成的清单应与原清单一致。
 - 便携版自带更新要关掉，用 Scoop 接管。Argus 免安装版不支持应用内更新。
 - Scoop 目录当前用户可写；需要特权功能时用官方安装版，避免免安装 exe 借管理员授权提权。
 - 新清单 push 后先 `scoop update my-bucket` 才能安装。
+- 本地运行 `test/test.ps1` 前清除 `CI` 环境变量。`CI=true` 时按 Git 变更筛选，未提交的新清单选不中测试。
 - 安装记录仓名与实际仓不一致时显示 Manifest removed，用 `scoop install <bucket>/<app>` 重装修复。
 - Scoop 给 `.ps1` 生成的 shim 优先调用 pwsh；只支持 Windows PowerShell 5.1 的脚本要用 `.cmd` 包装。
 - QQNT 裸下载链接返回 403，必须先调用 `GetSign` 获取临时签名链接。
