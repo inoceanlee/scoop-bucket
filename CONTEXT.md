@@ -27,6 +27,7 @@
 - 远端 `inoceanlee/scoop-bucket`，分支 `main`，本地加仓名为 `my-bucket`。
 - 九个清单：arke、argus、ego-lite、kazumi、moekoemusic、qq-nt、roomy、say-it、win11debloat。
 - 九个清单均已通过 `my-bucket` 安装，本机桶已同步共享脚本。（来源：本次校验，校验：2027-01-02）
+- ego lite 已按本桶重装，卸载脚本与 `post_install` 均正常执行，更新登记 `pv` 与已装版本 `0.6.6.32` 一致。（来源：本次校验，校验：2027-01-02）
 - 跟版任务每小时 20 分跑一次，见 `.github/workflows/excavator.yml`。
 
 ## 可复用踩坑
