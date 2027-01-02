@@ -14,7 +14,6 @@
         }
     },
     "bin": "locksmith.exe",
-    "notes": "使用 locksmith <路径> 查找占用进程；--kill 会请求确认并强制结束匹配进程，可能丢失未保存数据。",
     "checkver": {
         "github": "https://github.com/wangfu91/locksmith"
     },
